@@ -1,80 +1,78 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Setor Hafalan Juz Amma - Kelas 6</title>
+  <title>Setor Hafalan Juz Amma Kelas 6</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
-<body class="bg-slate-50 min-h-screen text-slate-800 flex flex-col justify-between">
+<body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col justify-between">
 
-  <!-- Header / Navigation Bar -->
+  <!-- Header Application -->
   <header class="bg-emerald-600 text-white shadow-md sticky top-0 z-50">
     <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center space-x-2">
-        <i class="fa-solid me-1 fa-book-quran text-2xl text-emerald-200"></i>
+        <i class="fa-solid fa-book-quran text-2xl text-emerald-200"></i>
         <div>
-          <h1 class="font-bold text-lg leading-tight">Setor Hafalan Juz Amma</h1>
-          <p class="text-xs text-emerald-100">Portal Murid Kelas 6</p>
+          <h1 class="font-bold text-base leading-tight">Setor Hafalan Juz Amma</h1>
+          <p class="text-[11px] text-emerald-100">Portal Siswa Kelas 6</p>
         </div>
       </div>
-      <button id="btnSettings" class="text-emerald-100 hover:text-white p-2 rounded-lg bg-emerald-700/50" title="Pengaturan App Script">
-        <i class="fa-solid fa-gear text-lg"></i>
+      <button id="btnSettings" class="text-emerald-100 hover:text-white p-2 rounded-lg bg-emerald-700/50" title="Pengaturan API Guru">
+        <i class="fa-solid fa-gear text-base"></i>
       </button>
     </div>
   </header>
 
-  <!-- Container Utama (Mobile Centric) -->
+  <!-- Container Utama (Responsive Mobile Container) -->
   <main class="max-w-md w-full mx-auto p-4 flex-grow">
 
-    <!-- TAB 1: SAPAAN / SELAMAT DATANG -->
-    <section id="tabWelcome" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center space-y-4">
+    <!-- TAB 1: HALAMAN SAPAAN -->
+    <section id="tabWelcome" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center space-y-4">
       <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
         <i class="fa-solid fa-hands-praying"></i>
       </div>
       <div>
-        <h2 class="text-xl font-bold text-slate-900">Assalamu'alaikum, Anak Sholeh & Sholehah! 👋</h2>
-        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-          Selamat datang di web setor hafalan Al-Qur'an Kelas 6. Persiapkan hafalanmu dengan baik, nyalakan kamera, dan rekam hafalan Juz Amma terbaikmu!
+        <h2 class="text-xl font-bold text-slate-900">Assalamu'alaikum, Siswa Kelas 6! 👋</h2>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          Siapkan hafalan Al-Qur'an kamu. Rekam hafalanmu secara langsung melalui kamera web/HP ini.
         </p>
       </div>
 
-      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-left flex items-start space-x-3 text-xs text-amber-800">
-        <i class="fa-solid fa-lightbulb text-amber-500 text-base mt-0.5"></i>
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-left flex items-start space-x-3 text-xs text-emerald-800">
+        <i class="fa-solid fa-bolt text-emerald-600 text-base mt-0.5"></i>
         <div>
-          <strong class="font-semibold block mb-0.5">Fitur Hemat Kuota:</strong>
-          Rekaman video dikompresi secara otomatis agar cepat diunggah dan tidak memakan banyak kuota internet.
+          <strong class="font-semibold block mb-0.5">Kompresi Otomatis Ala WhatsApp:</strong>
+          Video dikompresi ke 480p 20fps saat merekam, sehingga hemat kuota dan cepat dikirim ke spreadsheet Guru.
         </div>
       </div>
 
-      <button id="btnStart" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition text-white font-semibold py-3.5 px-4 rounded-xl shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-2 text-base">
-        <span>Mulai Setor Hafalan</span>
+      <button id="btnStartApp" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-2 text-sm">
+        <span>Masuk ke Halaman Murid</span>
         <i class="fa-solid fa-arrow-right"></i>
       </button>
     </section>
 
-
-    <!-- TAB 2: FORM DATA & KAMERA PEREKAM -->
-    <section id="tabRecorder" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4 hidden">
+    <!-- TAB 2: HALAMAN MURID (FORM & KAMERA REKAM) -->
+    <section id="tabMurid" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4 hidden">
       
       <!-- Input Data Murid -->
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Nama Lengkap Murid</label>
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Nama Lengkap Siswa</label>
           <div class="relative">
             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
-              <i class="fa-solid fa-user"></i>
+              <i class="fa-solid fa-user text-xs"></i>
             </span>
-            <input type="text" id="studentName" placeholder="Masukkan nama kamu..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+            <input type="text" id="studentName" placeholder="Tuliskan nama lengkapmu..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
           </div>
         </div>
 
@@ -82,10 +80,10 @@
           <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Pilih Surah Hafalan</label>
           <div class="relative">
             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
-              <i class="fa-solid fa-book-open"></i>
+              <i class="fa-solid fa-book-open text-xs"></i>
             </span>
-            <select id="surahSelect" class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
-              <option value="">-- Pilih Surah Juz 30 --</option>
+            <select id="surahSelect" class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+              <option value="">-- Pilih Surah --</option>
               <option value="An-Naba'">An-Naba'</option>
               <option value="An-Nazi'at">An-Nazi'at</option>
               <option value="'Abasa">'Abasa</option>
@@ -128,69 +126,80 @@
         </div>
       </div>
 
-      <!-- Area Tampilan Kamera / Video -->
+      <!-- Video & Canvas Area -->
       <div class="relative bg-slate-900 rounded-2xl overflow-hidden aspect-[4/3] flex items-center justify-center border border-slate-800 shadow-inner">
-        <!-- Live Camera Stream -->
+        
+        <!-- Live Camera Stream Hidden/Displayed -->
         <video id="webcam" autoplay muted playsinline class="w-full h-full object-cover transform scale-x-[-1]"></video>
         
-        <!-- Recorded Video Playback Preview -->
+        <!-- Hidden Canvas Processing Engine for WA Compression -->
+        <canvas id="compressorCanvas" width="640" height="480" class="hidden"></canvas>
+
+        <!-- Preview Player setelah Rekam -->
         <video id="recordedPreview" controls class="w-full h-full object-cover hidden"></video>
 
         <!-- Placeholder Sebelum Kamera Aktif -->
         <div id="camPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 p-4 text-center space-y-2">
-          <i class="fa-solid fa-video-slash text-4xl mb-1 text-slate-500"></i>
-          <p class="text-xs">Klik tombol <b>"Aktifkan Kamera"</b> di bawah untuk mulai</p>
+          <i class="fa-solid fa-camera-retro text-4xl text-slate-600"></i>
+          <p class="text-xs">Klik <b>"Aktifkan Kamera"</b> di bawah untuk siap merekam</p>
         </div>
 
-        <!-- Timer / Indicator Perekaman -->
-        <div id="recordingBadge" class="absolute top-3 left-3 bg-red-600 text-white text-xs px-2.5 py-1 rounded-full flex items-center space-x-1.5 hidden animate-pulse shadow-md">
+        <!-- Timer & Recording Badge -->
+        <div id="recordingBadge" class="absolute top-3 left-3 bg-red-600 text-white text-[11px] px-2.5 py-1 rounded-full flex items-center space-x-1.5 hidden animate-pulse shadow-md">
           <span class="w-2 h-2 bg-white rounded-full"></span>
-          <span id="timerText">00:00</span>
+          <span id="timerText">00:00 / 03:00</span>
         </div>
 
-        <!-- Indicator Kompresi -->
-        <div id="sizeBadge" class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-emerald-400 border border-emerald-500/30 text-[11px] px-2.5 py-1 rounded-full hidden">
-          Ukuran terkompresi: <span id="fileSizeText" class="font-bold text-white">0 MB</span>
+        <!-- Indikator Ukuran File Hasil Kompresi -->
+        <div id="sizeBadge" class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-emerald-400 border border-emerald-500/30 text-[10px] px-2.5 py-1 rounded-full hidden">
+          Ukuran WA: <span id="fileSizeText" class="font-bold text-white">0 MB</span>
         </div>
       </div>
 
-      <!-- Kontrol Tombol Kamera -->
+      <!-- Tombol Kontrol Perekaman -->
       <div class="space-y-2">
-        <button id="btnToggleCam" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-2.5 rounded-xl transition flex items-center justify-center space-x-2 text-sm shadow">
-          <i class="fa-solid fa-camera"></i>
+        <button id="btnToggleCam" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-2.5 rounded-xl transition flex items-center justify-center space-x-2 text-xs shadow">
+          <i class="fa-solid fa-power-off"></i>
           <span id="txtBtnCam">Aktifkan Kamera Perangkat</span>
         </button>
 
         <div class="grid grid-cols-2 gap-2">
-          <button id="btnRecord" disabled class="bg-red-500 hover:bg-red-600 disabled:bg-slate-200 disabled:text-slate-400 text-white font-semibold py-2.5 rounded-xl transition flex items-center justify-center space-x-2 text-sm">
+          <button id="btnRecord" disabled class="bg-red-500 hover:bg-red-600 disabled:bg-slate-200 disabled:text-slate-400 text-white font-semibold py-2.5 rounded-xl transition flex items-center justify-center space-x-1.5 text-xs">
             <i class="fa-solid fa-circle"></i>
             <span id="txtBtnRecord">Mulai Rekam</span>
           </button>
 
-          <button id="btnRetake" disabled class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2.5 rounded-xl transition flex items-center justify-center space-x-2 text-sm">
+          <button id="btnRetake" disabled class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2.5 rounded-xl transition flex items-center justify-center space-x-1.5 text-xs">
             <i class="fa-solid fa-rotate-left"></i>
             <span>Rekam Ulang</span>
           </button>
         </div>
       </div>
 
-      <!-- Tombol Kirim Hafalan -->
-      <button id="btnSubmit" disabled class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-base">
-        <i class="fa-solid fa-paper-plane"></i>
-        <span>Kirimkan Hafalan ke Guru</span>
-      </button>
+      <!-- Tombol Unduh Lokasi & Kirim ke Guru -->
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+        <button id="btnDownload" disabled class="bg-slate-700 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-semibold py-2.5 rounded-xl transition flex items-center justify-center space-x-1.5 text-xs">
+          <i class="fa-solid fa-download"></i>
+          <span>Unduh Video</span>
+        </button>
+
+        <button id="btnSubmit" disabled class="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-semibold py-2.5 rounded-xl shadow transition flex items-center justify-center space-x-1.5 text-xs">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Kirimkan ke Guru</span>
+        </button>
+      </div>
 
     </section>
 
-    <!-- TAB 3: PROSES PENGIRIMAN & BERHASIL -->
-    <section id="tabStatus" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center space-y-4 hidden">
+    <!-- TAB 3: STATUS PENGIRIMAN DATA -->
+    <section id="tabStatus" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center space-y-4 hidden">
       <div id="loadingState" class="space-y-4 py-6">
-        <div class="inline-block animate-spin text-emerald-600 text-5xl">
+        <div class="inline-block animate-spin text-emerald-600 text-4xl">
           <i class="fa-solid fa-circle-notch"></i>
         </div>
-        <h3 class="text-lg font-bold text-slate-800">Mengirimkan Hafalan...</h3>
-        <p class="text-xs text-slate-500 max-w-xs mx-auto">
-          Video kamu sedang dikompresi dan dikirimkan ke Google Drive & Spreadsheet Guru. Mohon tunggu sebentar...
+        <h3 class="text-base font-bold text-slate-800">Mengirimkan Hafalan...</h3>
+        <p class="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
+          Video terkompresi sedang diunggah ke Google Drive dan tercatat di Spreadsheet Guru.
         </p>
       </div>
 
@@ -198,71 +207,81 @@
         <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
           <i class="fa-solid fa-circle-check"></i>
         </div>
-        <h3 class="text-xl font-bold text-slate-900">Alhamdulillah! Hafalan Terkirim 🎉</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Terima kasih <span id="resName" class="font-bold text-emerald-700"></span>, hafalan surah <span id="resSurah" class="font-bold text-emerald-700"></span> kamu telah tersimpan dengan aman di database Pak/Bu Guru.
+        <h3 class="text-lg font-bold text-slate-900">Alhamdulillah! Hafalan Terkirim 🎉</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Terima kasih <span id="resName" class="font-bold text-emerald-700"></span>, hafalan <span id="resSurah" class="font-bold text-emerald-700"></span> kamu telah tersimpan.
         </p>
         
-        <button id="btnReset" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl transition">
-          Setor Hafalan Lagi
+        <button id="btnReset" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-xs transition">
+          Setor Hafalan Lainnya
         </button>
       </div>
     </section>
 
   </main>
 
-  <!-- Modal Configuration URL Apps Script -->
+  <!-- Modal Konfigurasi URL Apps Script -->
   <div id="modalConfig" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
       <div class="flex justify-between items-center border-b pb-2">
-        <h3 class="font-bold text-slate-800">Pengaturan Web App API</h3>
+        <h3 class="font-bold text-sm text-slate-800">Pengaturan Web App API</h3>
         <button id="btnCloseModal" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-      <p class="text-xs text-slate-600 leading-relaxed">
-        Masukkan **URL Web App Google Apps Script** milik Guru agar video dan data hafalan dapat terhubung langsung ke Google Sheets.
-      </p>
-      <div>
-        <label class="block text-xs font-semibold text-slate-700 mb-1">URL Deployment Apps Script</label>
-        <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-      </div>
+      <p class="text-xs text-slate-600">Masukkan URL Web App Google Apps Script dari Guru:</p>
+      <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none">
       <button id="btnSaveConfig" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-xs transition">
         Simpan URL API
       </button>
     </div>
   </div>
 
-  <!-- Footer Info -->
-  <footer class="text-center py-4 text-xs text-slate-400 border-t border-slate-100 bg-white">
-    <p>© SIM Setor Hafalan Juz Amma Kelas 6</p>
+  <footer class="text-center py-3 text-[11px] text-slate-400 border-t border-slate-200 bg-white">
+    <p>© Setor Hafalan Juz Amma Kelas 6</p>
   </footer>
 
   <script>
-    // --- STATE MANAGER ---
-    let mediaStream = null;
+    /**
+     * LOGIKA REKAM & KOMPRESI VIDEO ALA WHATSAPP
+     */
+    
+    // Konfigurasi Perekaman
+    const MAX_DURATION_SECONDS = 180; // Maksimal durasi 3 menit
+    const COMPRESSION_WIDTH = 640;     // Resolusi 480p Downscale
+    const COMPRESSION_HEIGHT = 480;
+    const TARGET_FPS = 20;             // Frame rate diturunkan ke 20 FPS
+    const VIDEO_BITRATE = 400000;      // 400 kbps (Sangat Kecil)
+    const AUDIO_BITRATE = 64000;       // 64 kbps Audio
+
+    // State Application Variables
+    let rawMediaStream = null;
+    let canvasOutputStream = null;
     let mediaRecorder = null;
     let recordedChunks = [];
     let recordedBlob = null;
     let timerInterval = null;
+    let animFrameId = null;
     let secondsElapsed = 0;
 
-    // Standard Default API URL (Bisa diisi URL Deployment Apps Script Anda)
     let APPS_SCRIPT_URL = localStorage.getItem("GAS_WEB_APP_URL") || "";
 
     // DOM Elements
     const tabWelcome = document.getElementById("tabWelcome");
-    const tabRecorder = document.getElementById("tabRecorder");
+    const tabMurid = document.getElementById("tabMurid");
     const tabStatus = document.getElementById("tabStatus");
     
     const webcam = document.getElementById("webcam");
+    const compressorCanvas = document.getElementById("compressorCanvas");
+    const canvasCtx = compressorCanvas.getContext("2d");
     const recordedPreview = document.getElementById("recordedPreview");
     const camPlaceholder = document.getElementById("camPlaceholder");
     
-    const btnStart = document.getElementById("btnStart");
+    const btnStartApp = document.getElementById("btnStartApp");
     const btnToggleCam = document.getElementById("btnToggleCam");
     const txtBtnCam = document.getElementById("txtBtnCam");
     const btnRecord = document.getElementById("btnRecord");
     const txtBtnRecord = document.getElementById("txtBtnRecord");
     const btnRetake = document.getElementById("btnRetake");
+    const btnDownload = document.getElementById("btnDownload");
     const btnSubmit = document.getElementById("btnSubmit");
     
     const studentName = document.getElementById("studentName");
@@ -279,7 +298,7 @@
     const btnSaveConfig = document.getElementById("btnSaveConfig");
     const scriptUrlInput = document.getElementById("scriptUrlInput");
 
-    // Modal Config Handler
+    // Config Handler
     btnSettings.addEventListener("click", () => {
       scriptUrlInput.value = APPS_SCRIPT_URL;
       modalConfig.classList.remove("hidden");
@@ -289,18 +308,17 @@
       APPS_SCRIPT_URL = scriptUrlInput.value.trim();
       localStorage.setItem("GAS_WEB_APP_URL", APPS_SCRIPT_URL);
       modalConfig.classList.add("hidden");
-      alert("URL Web App berhasil disimpan!");
+      alert("URL Web App API berhasil disimpan!");
     });
 
-    // Navigation Tab
-    btnStart.addEventListener("click", () => {
+    btnStartApp.addEventListener("click", () => {
       tabWelcome.classList.add("hidden");
-      tabRecorder.classList.remove("hidden");
+      tabMurid.classList.remove("hidden");
     });
 
-    // 1. AKTIFKAN / NONAKTIFKAN KAMERA
+    // 1. INI-INISIALISASI KAMERA & MIKROFON
     btnToggleCam.addEventListener("click", async () => {
-      if (mediaStream) {
+      if (rawMediaStream) {
         stopCamera();
       } else {
         await startCamera();
@@ -309,43 +327,64 @@
 
     async function startCamera() {
       try {
-        // Merekam dalam resolusi terkompresi (SD 640x480) untuk menghemat memori & kuota
-        const constraints = {
+        // Minta akses kamera & audio dasar
+        rawMediaStream = await navigator.mediaDevices.getUserMedia({
           audio: true,
           video: {
-            width: { ideal: 640 },
-            height: { ideal: 480 },
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
             facingMode: "user"
           }
-        };
+        });
 
-        mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
-        webcam.srcObject = mediaStream;
-        
+        webcam.srcObject = rawMediaStream;
         webcam.classList.remove("hidden");
         recordedPreview.classList.add("hidden");
         camPlaceholder.classList.add("hidden");
         
         txtBtnCam.innerText = "Matikan Kamera";
         btnRecord.disabled = false;
+
+        // Render Canvas Frame secara Kontinu untuk Downscaling Resolusi
+        renderCanvasFrame();
+
       } catch (err) {
-        console.error("Gagal mengakses kamera:", err);
-        alert("Tidak dapat mengakses kamera dan mikrofon. Pastikan izin kamera telah diberikan.");
+        console.error("Gagal Mengakses Kamera:", err);
+        alert("Gagal mengakses kamera/mikrofon. Izinkan akses media browser Anda.");
       }
     }
 
+    /**
+     * PROSES KOMPRESI REAL-TIME 1: Canvas Rendering Downscale
+     * Menggambar frame kamera ke Canvas berukuran 640x480 secara continue
+     */
+    function renderCanvasFrame() {
+      if (rawMediaStream && webcam.readyState === webcam.HAVE_ENOUGH_DATA) {
+        // Draw frame video asli ke canvas 640x480 (Downscaling)
+        canvasCtx.save();
+        // Cermin kamera depan (Flip Horizontal)
+        canvasCtx.translate(COMPRESSION_WIDTH, 0);
+        canvasCtx.scale(-1, 1);
+        canvasCtx.drawImage(webcam, 0, 0, COMPRESSION_WIDTH, COMPRESSION_HEIGHT);
+        canvasCtx.restore();
+      }
+      animFrameId = requestAnimationFrame(renderCanvasFrame);
+    }
+
     function stopCamera() {
-      if (mediaStream) {
-        mediaStream.getTracks().forEach(track => track.stop());
-        mediaStream = null;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (rawMediaStream) {
+        rawMediaStream.getTracks().forEach(track => track.stop());
+        rawMediaStream = null;
       }
       webcam.srcObject = null;
+      webcam.classList.add("hidden");
       camPlaceholder.classList.remove("hidden");
       txtBtnCam.innerText = "Aktifkan Kamera Perangkat";
       btnRecord.disabled = true;
     }
 
-    // 2. REKAM VIDEO DENGAN FITUR KOMPRESI BITRATE
+    // 2. PROSES PEREKAMAN VIDEO DENGAN MEDIARECORDER (WA-Compression Settings)
     btnRecord.addEventListener("click", () => {
       if (mediaRecorder && mediaRecorder.state === "recording") {
         stopRecording();
@@ -356,21 +395,44 @@
 
     function startRecording() {
       recordedChunks = [];
+
+      // Tangkap stream dari Canvas (20 FPS)
+      const canvasStream = compressorCanvas.captureStream(TARGET_FPS);
       
-      // Mengatur codec & Bitrate Rendah (~300kbps) untuk hasil kompresi video maksimal
-      let options = { mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 300000 };
+      // Ambil track Audio dari Kamera Asli dan gabungkan ke Canvas Stream
+      const audioTrack = rawMediaStream.getAudioTracks()[0];
+      if (audioTrack) {
+        canvasStream.addTrack(audioTrack);
+      }
+
+      canvasOutputStream = canvasStream;
+
+      /**
+       * PROSES KOMPRESI REAL-TIME 2: Low Bitrate Video Option
+       * Membatasi bitrate ke 400kbps (Video) & 64kbps (Audio)
+       */
+      let options = {
+        mimeType: 'video/webm;codecs=vp8,opus',
+        videoBitsPerSecond: VIDEO_BITRATE,
+        audioBitsPerSecond: AUDIO_BITRATE
+      };
+
       if (!MediaRecorder.isTypeSupported(options.mimeType)) {
-        options = { mimeType: 'video/mp4', videoBitsPerSecond: 300000 };
+        options = {
+          mimeType: 'video/mp4',
+          videoBitsPerSecond: VIDEO_BITRATE,
+          audioBitsPerSecond: AUDIO_BITRATE
+        };
       }
 
       try {
-        mediaRecorder = new MediaRecorder(mediaStream, options);
+        mediaRecorder = new MediaRecorder(canvasOutputStream, options);
       } catch (e) {
-        mediaRecorder = new MediaRecorder(mediaStream);
+        mediaRecorder = new MediaRecorder(canvasOutputStream);
       }
 
       mediaRecorder.ondataavailable = (e) => {
-        if (e.data.size > 0) {
+        if (e.data && e.data.size > 0) {
           recordedChunks.push(e.data);
         }
       };
@@ -383,33 +445,39 @@
         recordedPreview.classList.remove("hidden");
         webcam.classList.add("hidden");
 
-        // Hitung dan Tampilkan Ukuran File Terkompresi
+        // Tampilkan Ukuran File Terkompresi
         const sizeInMb = (recordedBlob.size / (1024 * 1024)).toFixed(2);
         fileSizeText.innerText = `${sizeInMb} MB`;
         sizeBadge.classList.remove("hidden");
 
-        // Aktifkan Tombol Kirim & Ulang
+        // Aktifkan Tombol Aksi
         btnSubmit.disabled = false;
+        btnDownload.disabled = false;
         btnRetake.disabled = false;
         btnRecord.disabled = true;
       };
 
-      mediaRecorder.start(1000); // Kumpulkan data tiap 1 detik
-      
-      // UI State Perekaman
+      mediaRecorder.start(1000); // Rekam per second chunk
+
+      // Update UI Recording
       txtBtnRecord.innerText = "Berhenti Rekam";
       btnRecord.classList.replace("bg-red-500", "bg-slate-900");
       btnRecord.classList.replace("hover:bg-red-600", "hover:bg-black");
       recordingBadge.classList.remove("hidden");
-      
-      // Timer Perekaman
+
+      // Timer & Otomatisasi Batas Waktu 3 Menit
       secondsElapsed = 0;
-      timerText.innerText = "00:00";
+      updateTimerDisplay();
+      
       timerInterval = setInterval(() => {
         secondsElapsed++;
-        const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
-        const secs = String(secondsElapsed % 60).padStart(2, '0');
-        timerText.innerText = `${mins}:${secs}`;
+        updateTimerDisplay();
+
+        // Otomatis Berhenti jika mencapai waktu maksimal
+        if (secondsElapsed >= MAX_DURATION_SECONDS) {
+          stopRecording();
+          alert("Waktu maksimal penyetoran 3 menit telah tercapai.");
+        }
       }, 1000);
     }
 
@@ -424,7 +492,15 @@
       btnRecord.classList.replace("hover:bg-black", "hover:bg-red-600");
     }
 
-    // 3. REKAM ULANG
+    function updateTimerDisplay() {
+      const curMins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+      const curSecs = String(secondsElapsed % 60).padStart(2, '0');
+      const maxMins = String(Math.floor(MAX_DURATION_SECONDS / 60)).padStart(2, '0');
+      const maxSecs = String(MAX_DURATION_SECONDS % 60).padStart(2, '0');
+      timerText.innerText = `${curMins}:${curSecs} / ${maxMins}:${maxSecs}`;
+    }
+
+    // 3. REKAM ULANG & UNDUH
     btnRetake.addEventListener("click", () => {
       recordedBlob = null;
       recordedChunks = [];
@@ -433,101 +509,111 @@
       sizeBadge.classList.add("hidden");
       
       btnSubmit.disabled = true;
+      btnDownload.disabled = true;
       btnRetake.disabled = true;
       btnRecord.disabled = false;
     });
 
-    // 4. UPLOAD VIDEO KE APPS SCRIPT
+    btnDownload.addEventListener("click", () => {
+      if (!recordedBlob) return;
+      const url = URL.createObjectURL(recordedBlob);
+      const a = document.createElement("a");
+      const nama = (studentName.value.trim() || "Siswa").replace(/[^a-zA-Z0-9]/g, "_");
+      const surah = surahSelect.value || "Hafalan";
+      a.href = url;
+      a.download = `Hafalan_${nama}_${surah}.webm`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // 4. KIRIM DATA KE GOOGLE APPS SCRIPT
     btnSubmit.addEventListener("click", async () => {
       const nama = studentName.value.trim();
       const surah = surahSelect.value;
 
       if (!nama) {
-        alert("Silakan masukkan nama murid terlebih dahulu.");
+        alert("Tuliskan nama lengkap siswa terlebih dahulu.");
         studentName.focus();
         return;
       }
 
       if (!surah) {
-        alert("Silakan pilih surah yang dihafalkan.");
+        alert("Pilih surah yang dihafalkan.");
         surahSelect.focus();
         return;
       }
 
       if (!recordedBlob) {
-        alert("Belum ada video rekaman hafalan.");
+        alert("Belum ada hasil rekaman video.");
         return;
       }
 
       if (!APPS_SCRIPT_URL) {
-        alert("URL Web App Google Apps Script belum diatur. Klik tombol gerigi di kanan atas untuk memasukkan URL Script Pak/Bu Guru.");
+        alert("URL Web App API Guru belum diatur. Klik tombol gerigi di kanan atas untuk mengisi URL.");
         modalConfig.classList.remove("hidden");
         return;
       }
 
-      // Pindah ke Tab Status Pengiriman
-      tabRecorder.classList.add("hidden");
+      tabMurid.classList.add("hidden");
       tabStatus.classList.remove("hidden");
       document.getElementById("loadingState").classList.remove("hidden");
       document.getElementById("successState").classList.add("hidden");
 
       try {
-        // Konversi Video Blob ke Base64
+        // Konversi Blob Video ke Base64
         const reader = new FileReader();
         reader.readAsDataURL(recordedBlob);
         reader.onloadend = async () => {
           const base64Data = reader.result;
           const fileSizeMb = (recordedBlob.size / (1024 * 1024)).toFixed(2);
+          const curMins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+          const curSecs = String(secondsElapsed % 60).padStart(2, '0');
 
           const payload = {
             nama: nama,
             surah: surah,
+            durasi: `${curMins}:${curSecs}`,
             videoBase64: base64Data,
             mimeType: recordedBlob.type,
             fileSizeMb: fileSizeMb
           };
 
-          // Pengiriman Data melalui POST request
           const response = await fetch(APPS_SCRIPT_URL, {
             method: "POST",
             mode: "cors",
-            headers: { "Content-Type": "text/plain" }, // Gunakan text/plain untuk menghindari batasan preflight CORS Apps Script
+            headers: { "Content-Type": "text/plain" },
             body: JSON.stringify(payload)
           });
 
           const resData = await response.json();
 
           if (resData.result === "success") {
-            // Tampilkan Layar Sukses
             document.getElementById("loadingState").classList.add("hidden");
             document.getElementById("successState").classList.remove("hidden");
             document.getElementById("resName").innerText = nama;
             document.getElementById("resSurah").innerText = surah;
-            
-            // Hentikan Kamera
             stopCamera();
           } else {
             throw new Error(resData.message || "Gagal menyimpan data.");
           }
         };
       } catch (err) {
-        console.error("Upload Error:", err);
-        alert("Gagal mengunggah video hafalan: " + err.message);
+        console.error("Gagal Kirim:", err);
+        alert("Gagal mengunggah video: " + err.message);
         tabStatus.classList.add("hidden");
-        tabRecorder.classList.remove("hidden");
+        tabMurid.classList.remove("hidden");
       }
     });
 
-    // Reset Form untuk Rekam Baru
     document.getElementById("btnReset").addEventListener("click", () => {
       studentName.value = "";
       surahSelect.value = "";
       recordedBlob = null;
       btnRetake.click();
-      
       tabStatus.classList.add("hidden");
       tabWelcome.classList.remove("hidden");
     });
   </script>
 </body>
 </html>
+```
