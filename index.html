@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setor Hafalan Juz Amma - Kelas 6</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 flex flex-col justify-between">
+
+  <!-- Header / Navigation Bar -->
+  <header class="bg-emerald-600 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <i class="fa-solid me-1 fa-book-quran text-2xl text-emerald-200"></i>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">Setor Hafalan Juz Amma</h1>
+          <p class="text-xs text-emerald-100">Portal Murid Kelas 6</p>
+        </div>
+      </div>
+      <button id="btnSettings" class="text-emerald-100 hover:text-white p-2 rounded-lg bg-emerald-700/50" title="Pengaturan App Script">
+        <i class="fa-solid fa-gear text-lg"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Container Utama (Mobile Centric) -->
+  <main class="max-w-md w-full mx-auto p-4 flex-grow">
+
+    <!-- TAB 1: SAPAAN / SELAMAT DATANG -->
+    <section id="tabWelcome" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center space-y-4">
+      <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+        <i class="fa-solid fa-hands-praying"></i>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Assalamu'alaikum, Anak Sholeh & Sholehah! 👋</h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          Selamat datang di web setor hafalan Al-Qur'an Kelas 6. Persiapkan hafalanmu dengan baik, nyalakan kamera, dan rekam hafalan Juz Amma terbaikmu!
+        </p>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-left flex items-start space-x-3 text-xs text-amber-800">
+        <i class="fa-solid fa-lightbulb text-amber-500 text-base mt-0.5"></i>
+        <div>
+          <strong class="font-semibold block mb-0.5">Fitur Hemat Kuota:</strong>
+          Rekaman video dikompresi secara otomatis agar cepat diunggah dan tidak memakan banyak kuota internet.
+        </div>
+      </div>
+
+      <button id="btnStart" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition text-white font-semibold py-3.5 px-4 rounded-xl shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-2 text-base">
+        <span>Mulai Setor Hafalan</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </section>
+
+
+    <!-- TAB 2: FORM DATA & KAMERA PEREKAM -->
+    <section id="tabRecorder" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4 hidden">
+      
+      <!-- Input Data Murid -->
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Nama Lengkap Murid</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+              <i class="fa-solid fa-user"></i>
+            </span>
+            <input type="text" id="studentName" placeholder="Masukkan nama kamu..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Pilih Surah Hafalan</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+              <i class="fa-solid fa-book-open"></i>
+            </span>
+            <select id="surahSelect" class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+              <option value="">-- Pilih Surah Juz 30 --</option>
+              <option value="An-Naba'">An-Naba'</option>
+              <option value="An-Nazi'at">An-Nazi'at</option>
+              <option value="'Abasa">'Abasa</option>
+              <option value="At-Takwir">At-Takwir</option>
+              <option value="Al-Infitar">Al-Infitar</option>
+              <option value="Al-Mutaffifin">Al-Mutaffifin</option>
+              <option value="Al-Insyiqaq">Al-Insyiqaq</option>
+              <option value="Al-Buruj">Al-Buruj</option>
+              <option value="At-Tariq">At-Tariq</option>
+              <option value="Al-A'la">Al-A'la</option>
+              <option value="Al-Ghasyiyah">Al-Ghasyiyah</option>
+              <option value="Al-Fajr">Al-Fajr</option>
+              <option value="Al-Balad">Al-Balad</option>
+              <option value="Asy-Syams">Asy-Syams</option>
+              <option value="Al-Lail">Al-Lail</option>
+              <option value="Ad-Duha">Ad-Duha</option>
+              <option value="Asy-Syarh">Asy-Syarh</option>
+              <option value="At-Tin">At-Tin</option>
+              <option value="Al-'Alaq">Al-'Alaq</option>
+              <option value="Al-Qadr">Al-Qadr</option>
+              <option value="Al-Bayyinah">Al-Bayyinah</option>
+              <option value="Az-Zalzalah">Az-Zalzalah</option>
+              <option value="Al-'Adiyat">Al-'Adiyat</option>
+              <option value="Al-Qari'ah">Al-Qari'ah</option>
+              <option value="At-Takasur">At-Takasur</option>
+              <option value="Al-'Asr">Al-'Asr</option>
+              <option value="Al-Humazah">Al-Humazah</option>
+              <option value="Al-Fil">Al-Fil</option>
+              <option value="Quraisy">Quraisy</option>
+              <option value="Al-Ma'un">Al-Ma'un</option>
+              <option value="Al-Kausar">Al-Kausar</option>
+              <option value="Al-Kafirun">Al-Kafirun</option>
+              <option value="An-Nasr">An-Nasr</option>
+              <option value="Al-Lahab">Al-Lahab</option>
+              <option value="Al-Ikhlas">Al-Ikhlas</option>
+              <option value="Al-Falaq">Al-Falaq</option>
+              <option value="An-Nas">An-Nas</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Tampilan Kamera / Video -->
+      <div class="relative bg-slate-900 rounded-2xl overflow-hidden aspect-[4/3] flex items-center justify-center border border-slate-800 shadow-inner">
+        <!-- Live Camera Stream -->
+        <video id="webcam" autoplay muted playsinline class="w-full h-full object-cover transform scale-x-[-1]"></video>
+        
+        <!-- Recorded Video Playback Preview -->
+        <video id="recordedPreview" controls class="w-full h-full object-cover hidden"></video>
+
+        <!-- Placeholder Sebelum Kamera Aktif -->
+        <div id="camPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 p-4 text-center space-y-2">
+          <i class="fa-solid fa-video-slash text-4xl mb-1 text-slate-500"></i>
+          <p class="text-xs">Klik tombol <b>"Aktifkan Kamera"</b> di bawah untuk mulai</p>
+        </div>
+
+        <!-- Timer / Indicator Perekaman -->
+        <div id="recordingBadge" class="absolute top-3 left-3 bg-red-600 text-white text-xs px-2.5 py-1 rounded-full flex items-center space-x-1.5 hidden animate-pulse shadow-md">
+          <span class="w-2 h-2 bg-white rounded-full"></span>
+          <span id="timerText">00:00</span>
+        </div>
+
+        <!-- Indicator Kompresi -->
+        <div id="sizeBadge" class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-emerald-400 border border-emerald-500/30 text-[11px] px-2.5 py-1 rounded-full hidden">
+          Ukuran terkompresi: <span id="fileSizeText" class="font-bold text-white">0 MB</span>
+        </div>
+      </div>
+
+      <!-- Kontrol Tombol Kamera -->
+      <div class="space-y-2">
+        <button id="btnToggleCam" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-2.5 rounded-xl transition flex items-center justify-center space-x-2 text-sm shadow">
+          <i class="fa-solid fa-camera"></i>
+          <span id="txtBtnCam">Aktifkan Kamera Perangkat</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnRecord" disabled class="bg-red-500 hover:bg-red-600 disabled:bg-slate-200 disabled:text-slate-400 text-white font-semibold py-2.5 rounded-xl transition flex items-center justify-center space-x-2 text-sm">
+            <i class="fa-solid fa-circle"></i>
+            <span id="txtBtnRecord">Mulai Rekam</span>
+          </button>
+
+          <button id="btnRetake" disabled class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2.5 rounded-xl transition flex items-center justify-center space-x-2 text-sm">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Rekam Ulang</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tombol Kirim Hafalan -->
+      <button id="btnSubmit" disabled class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-base">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Kirimkan Hafalan ke Guru</span>
+      </button>
+
+    </section>
+
+    <!-- TAB 3: PROSES PENGIRIMAN & BERHASIL -->
+    <section id="tabStatus" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center space-y-4 hidden">
+      <div id="loadingState" class="space-y-4 py-6">
+        <div class="inline-block animate-spin text-emerald-600 text-5xl">
+          <i class="fa-solid fa-circle-notch"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800">Mengirimkan Hafalan...</h3>
+        <p class="text-xs text-slate-500 max-w-xs mx-auto">
+          Video kamu sedang dikompresi dan dikirimkan ke Google Drive & Spreadsheet Guru. Mohon tunggu sebentar...
+        </p>
+      </div>
+
+      <div id="successState" class="space-y-4 hidden py-4">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900">Alhamdulillah! Hafalan Terkirim 🎉</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Terima kasih <span id="resName" class="font-bold text-emerald-700"></span>, hafalan surah <span id="resSurah" class="font-bold text-emerald-700"></span> kamu telah tersimpan dengan aman di database Pak/Bu Guru.
+        </p>
+        
+        <button id="btnReset" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl transition">
+          Setor Hafalan Lagi
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Configuration URL Apps Script -->
+  <div id="modalConfig" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-bold text-slate-800">Pengaturan Web App API</h3>
+        <button id="btnCloseModal" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Masukkan **URL Web App Google Apps Script** milik Guru agar video dan data hafalan dapat terhubung langsung ke Google Sheets.
+      </p>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">URL Deployment Apps Script</label>
+        <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+      </div>
+      <button id="btnSaveConfig" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-xs transition">
+        Simpan URL API
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer Info -->
+  <footer class="text-center py-4 text-xs text-slate-400 border-t border-slate-100 bg-white">
+    <p>© SIM Setor Hafalan Juz Amma Kelas 6</p>
+  </footer>
+
+  <script>
+    // --- STATE MANAGER ---
+    let mediaStream = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordedBlob = null;
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    // Standard Default API URL (Bisa diisi URL Deployment Apps Script Anda)
+    let APPS_SCRIPT_URL = localStorage.getItem("GAS_WEB_APP_URL") || "";
+
+    // DOM Elements
+    const tabWelcome = document.getElementById("tabWelcome");
+    const tabRecorder = document.getElementById("tabRecorder");
+    const tabStatus = document.getElementById("tabStatus");
+    
+    const webcam = document.getElementById("webcam");
+    const recordedPreview = document.getElementById("recordedPreview");
+    const camPlaceholder = document.getElementById("camPlaceholder");
+    
+    const btnStart = document.getElementById("btnStart");
+    const btnToggleCam = document.getElementById("btnToggleCam");
+    const txtBtnCam = document.getElementById("txtBtnCam");
+    const btnRecord = document.getElementById("btnRecord");
+    const txtBtnRecord = document.getElementById("txtBtnRecord");
+    const btnRetake = document.getElementById("btnRetake");
+    const btnSubmit = document.getElementById("btnSubmit");
+    
+    const studentName = document.getElementById("studentName");
+    const surahSelect = document.getElementById("surahSelect");
+    
+    const recordingBadge = document.getElementById("recordingBadge");
+    const timerText = document.getElementById("timerText");
+    const sizeBadge = document.getElementById("sizeBadge");
+    const fileSizeText = document.getElementById("fileSizeText");
+
+    const modalConfig = document.getElementById("modalConfig");
+    const btnSettings = document.getElementById("btnSettings");
+    const btnCloseModal = document.getElementById("btnCloseModal");
+    const btnSaveConfig = document.getElementById("btnSaveConfig");
+    const scriptUrlInput = document.getElementById("scriptUrlInput");
+
+    // Modal Config Handler
+    btnSettings.addEventListener("click", () => {
+      scriptUrlInput.value = APPS_SCRIPT_URL;
+      modalConfig.classList.remove("hidden");
+    });
+    btnCloseModal.addEventListener("click", () => modalConfig.classList.add("hidden"));
+    btnSaveConfig.addEventListener("click", () => {
+      APPS_SCRIPT_URL = scriptUrlInput.value.trim();
+      localStorage.setItem("GAS_WEB_APP_URL", APPS_SCRIPT_URL);
+      modalConfig.classList.add("hidden");
+      alert("URL Web App berhasil disimpan!");
+    });
+
+    // Navigation Tab
+    btnStart.addEventListener("click", () => {
+      tabWelcome.classList.add("hidden");
+      tabRecorder.classList.remove("hidden");
+    });
+
+    // 1. AKTIFKAN / NONAKTIFKAN KAMERA
+    btnToggleCam.addEventListener("click", async () => {
+      if (mediaStream) {
+        stopCamera();
+      } else {
+        await startCamera();
+      }
+    });
+
+    async function startCamera() {
+      try {
+        // Merekam dalam resolusi terkompresi (SD 640x480) untuk menghemat memori & kuota
+        const constraints = {
+          audio: true,
+          video: {
+            width: { ideal: 640 },
+            height: { ideal: 480 },
+            facingMode: "user"
+          }
+        };
+
+        mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+        webcam.srcObject = mediaStream;
+        
+        webcam.classList.remove("hidden");
+        recordedPreview.classList.add("hidden");
+        camPlaceholder.classList.add("hidden");
+        
+        txtBtnCam.innerText = "Matikan Kamera";
+        btnRecord.disabled = false;
+      } catch (err) {
+        console.error("Gagal mengakses kamera:", err);
+        alert("Tidak dapat mengakses kamera dan mikrofon. Pastikan izin kamera telah diberikan.");
+      }
+    }
+
+    function stopCamera() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+        mediaStream = null;
+      }
+      webcam.srcObject = null;
+      camPlaceholder.classList.remove("hidden");
+      txtBtnCam.innerText = "Aktifkan Kamera Perangkat";
+      btnRecord.disabled = true;
+    }
+
+    // 2. REKAM VIDEO DENGAN FITUR KOMPRESI BITRATE
+    btnRecord.addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        stopRecording();
+      } else {
+        startRecording();
+      }
+    });
+
+    function startRecording() {
+      recordedChunks = [];
+      
+      // Mengatur codec & Bitrate Rendah (~300kbps) untuk hasil kompresi video maksimal
+      let options = { mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 300000 };
+      if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+        options = { mimeType: 'video/mp4', videoBitsPerSecond: 300000 };
+      }
+
+      try {
+        mediaRecorder = new MediaRecorder(mediaStream, options);
+      } catch (e) {
+        mediaRecorder = new MediaRecorder(mediaStream);
+      }
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data.size > 0) {
+          recordedChunks.push(e.data);
+        }
+      };
+
+      mediaRecorder.onstop = () => {
+        recordedBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'video/webm' });
+        
+        // Tampilkan Pratinjau Video Perekaman
+        recordedPreview.src = URL.createObjectURL(recordedBlob);
+        recordedPreview.classList.remove("hidden");
+        webcam.classList.add("hidden");
+
+        // Hitung dan Tampilkan Ukuran File Terkompresi
+        const sizeInMb = (recordedBlob.size / (1024 * 1024)).toFixed(2);
+        fileSizeText.innerText = `${sizeInMb} MB`;
+        sizeBadge.classList.remove("hidden");
+
+        // Aktifkan Tombol Kirim & Ulang
+        btnSubmit.disabled = false;
+        btnRetake.disabled = false;
+        btnRecord.disabled = true;
+      };
+
+      mediaRecorder.start(1000); // Kumpulkan data tiap 1 detik
+      
+      // UI State Perekaman
+      txtBtnRecord.innerText = "Berhenti Rekam";
+      btnRecord.classList.replace("bg-red-500", "bg-slate-900");
+      btnRecord.classList.replace("hover:bg-red-600", "hover:bg-black");
+      recordingBadge.classList.remove("hidden");
+      
+      // Timer Perekaman
+      secondsElapsed = 0;
+      timerText.innerText = "00:00";
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+        const secs = String(secondsElapsed % 60).padStart(2, '0');
+        timerText.innerText = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+      }
+      clearInterval(timerInterval);
+      recordingBadge.classList.add("hidden");
+      txtBtnRecord.innerText = "Mulai Rekam";
+      btnRecord.classList.replace("bg-slate-900", "bg-red-500");
+      btnRecord.classList.replace("hover:bg-black", "hover:bg-red-600");
+    }
+
+    // 3. REKAM ULANG
+    btnRetake.addEventListener("click", () => {
+      recordedBlob = null;
+      recordedChunks = [];
+      recordedPreview.classList.add("hidden");
+      webcam.classList.remove("hidden");
+      sizeBadge.classList.add("hidden");
+      
+      btnSubmit.disabled = true;
+      btnRetake.disabled = true;
+      btnRecord.disabled = false;
+    });
+
+    // 4. UPLOAD VIDEO KE APPS SCRIPT
+    btnSubmit.addEventListener("click", async () => {
+      const nama = studentName.value.trim();
+      const surah = surahSelect.value;
+
+      if (!nama) {
+        alert("Silakan masukkan nama murid terlebih dahulu.");
+        studentName.focus();
+        return;
+      }
+
+      if (!surah) {
+        alert("Silakan pilih surah yang dihafalkan.");
+        surahSelect.focus();
+        return;
+      }
+
+      if (!recordedBlob) {
+        alert("Belum ada video rekaman hafalan.");
+        return;
+      }
+
+      if (!APPS_SCRIPT_URL) {
+        alert("URL Web App Google Apps Script belum diatur. Klik tombol gerigi di kanan atas untuk memasukkan URL Script Pak/Bu Guru.");
+        modalConfig.classList.remove("hidden");
+        return;
+      }
+
+      // Pindah ke Tab Status Pengiriman
+      tabRecorder.classList.add("hidden");
+      tabStatus.classList.remove("hidden");
+      document.getElementById("loadingState").classList.remove("hidden");
+      document.getElementById("successState").classList.add("hidden");
+
+      try {
+        // Konversi Video Blob ke Base64
+        const reader = new FileReader();
+        reader.readAsDataURL(recordedBlob);
+        reader.onloadend = async () => {
+          const base64Data = reader.result;
+          const fileSizeMb = (recordedBlob.size / (1024 * 1024)).toFixed(2);
+
+          const payload = {
+            nama: nama,
+            surah: surah,
+            videoBase64: base64Data,
+            mimeType: recordedBlob.type,
+            fileSizeMb: fileSizeMb
+          };
+
+          // Pengiriman Data melalui POST request
+          const response = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "cors",
+            headers: { "Content-Type": "text/plain" }, // Gunakan text/plain untuk menghindari batasan preflight CORS Apps Script
+            body: JSON.stringify(payload)
+          });
+
+          const resData = await response.json();
+
+          if (resData.result === "success") {
+            // Tampilkan Layar Sukses
+            document.getElementById("loadingState").classList.add("hidden");
+            document.getElementById("successState").classList.remove("hidden");
+            document.getElementById("resName").innerText = nama;
+            document.getElementById("resSurah").innerText = surah;
+            
+            // Hentikan Kamera
+            stopCamera();
+          } else {
+            throw new Error(resData.message || "Gagal menyimpan data.");
+          }
+        };
+      } catch (err) {
+        console.error("Upload Error:", err);
+        alert("Gagal mengunggah video hafalan: " + err.message);
+        tabStatus.classList.add("hidden");
+        tabRecorder.classList.remove("hidden");
+      }
+    });
+
+    // Reset Form untuk Rekam Baru
+    document.getElementById("btnReset").addEventListener("click", () => {
+      studentName.value = "";
+      surahSelect.value = "";
+      recordedBlob = null;
+      btnRetake.click();
+      
+      tabStatus.classList.add("hidden");
+      tabWelcome.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
